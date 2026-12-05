@@ -219,7 +219,7 @@ export function PlaceSearchInput({
               />
               <span className="truncate font-medium text-accent-ink">
                 Pinned: {selectedPlace.name}
-                {selectedPlace.address ? ` — ${selectedPlace.address}` : ""}
+                {selectedPlace.address ? `, ${selectedPlace.address}` : ""}
               </span>
             </div>
             <button

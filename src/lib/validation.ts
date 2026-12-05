@@ -37,7 +37,7 @@ export const createOutingSchema = z.object({
     .min(1, "Keep at least one planning block enabled for the room."),
   starterItems: z
     .array(z.string().trim().min(1).max(60))
-    .max(25, "Start with 25 checklist items or fewer—you can add more in the room."),
+    .max(25, "Start with 25 checklist items or fewer. You can add more in the room."),
   notes: z
     .string()
     .trim()

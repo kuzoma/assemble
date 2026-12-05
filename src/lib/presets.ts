@@ -220,7 +220,7 @@ export const OUTING_PRESETS: OutingPreset[] = [
     defaultBlocks: ["date_poll", "place_poll", "bring_list", "notes"],
     starterItems: ["Drinks", "Snacks & dips"],
     placeholderTitle: "Sunday catch-up crew",
-    placeholderNote: "Super casual—come whenever you finish errands.",
+    placeholderNote: "Super casual, come whenever you finish errands.",
     placePollTitle: "Spot or activity vote",
     placePollHint: "Backyard patio, Coffee roasters, Bowling...",
     sampleDateOptions: ["Sat at 4:00 PM", "Sun at 3:00 PM"],

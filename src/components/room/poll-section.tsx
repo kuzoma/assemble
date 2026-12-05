@@ -480,7 +480,7 @@ export function PollSection({
         </ul>
       ) : (
         <p className="mt-2.5 text-sm text-ink-muted">
-          No options yet—add the first{" "}
+          No options yet. Add the first{" "}
           {kind === "date" ? "time window" : "suggestion"} above.
         </p>
       )}

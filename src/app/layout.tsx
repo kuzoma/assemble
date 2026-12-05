@@ -18,9 +18,9 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Assemble — Group plans that leave the chat",
+  title: "Assemble | Plan group outings together",
   description:
-    "Pick a preset, share one link, and let friends vote on dates, suggest spots, and claim what to bring in real time.",
+    "The easiest way for friends to plan outings together. One live room for dates, locations, RSVPs, and shared checklists.",
 };
 
 export default function RootLayout({
@@ -43,7 +43,7 @@ export default function RootLayout({
         </main>
         <footer className="border-t border-hairline bg-canvas">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p>Assemble — Collaborative outing plans for friend groups.</p>
+            <p>Assemble. Collaborative outing plans for friend groups.</p>
             <p>No signup required to join or vote.</p>
           </div>
         </footer>

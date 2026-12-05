@@ -195,7 +195,7 @@ export function NotesAndComments({
           </ul>
         ) : (
           <p className="mt-2 text-sm text-ink-muted">
-            No comments yet—keep rideshares, arrival times, or side notes here.
+            No comments yet. Keep rideshares, arrival times, or side notes here.
           </p>
         )}
 

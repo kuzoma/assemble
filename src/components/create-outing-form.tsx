@@ -186,7 +186,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
       router.push(`/o/${result.slug}`);
     } catch {
       setSubmitError(
-        "Network error while creating the room. Your entries are still here—try submitting again."
+        "Network error while creating the room. Your entries are still here, so try submitting again."
       );
       setIsSubmitting(false);
     }
@@ -209,7 +209,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
         </p>
       </div>
 
-      {/* Preset selector chips — wrap cleanly on narrow viewports */}
+      {/* Preset selector chips wrap cleanly on narrow viewports */}
       <div className="mt-7">
         <span
           id="preset-group-label"
@@ -408,7 +408,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
                 </p>
               ) : (
                 <p id="hint-hostName" className="mt-1.5 text-xs text-ink-muted">
-                  Shown as the host—you will automatically be marked as Going.
+                  Shown as the host. You will automatically be marked as Going.
                 </p>
               )}
             </div>
@@ -546,7 +546,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
                 </ul>
               ) : (
                 <p className="mt-3 text-xs text-ink-muted">
-                  Starts blank—anyone in the room can add items later.
+                  Starts blank. Anyone in the room can add items later.
                 </p>
               )}
             </div>

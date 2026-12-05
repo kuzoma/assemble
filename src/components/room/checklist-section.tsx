@@ -161,7 +161,7 @@ export function ChecklistSection({
         </ul>
       ) : (
         <p className="mt-2 text-sm text-ink-muted">
-          No items listed yet—add anything the group should bring below.
+          No items listed yet. Add anything the group should bring below.
         </p>
       )}
 

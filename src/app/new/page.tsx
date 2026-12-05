@@ -4,7 +4,7 @@ import { CreateOutingForm } from "@/components/create-outing-form";
 import { getPresetById } from "@/lib/presets";
 
 export const metadata: Metadata = {
-  title: "Create Assemble Room — Assemble",
+  title: "Create Assemble Room | Assemble",
   description: "Choose a preset, pick your blocks, and open a shareable Assemble room.",
 };
 

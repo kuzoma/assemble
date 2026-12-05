@@ -32,11 +32,12 @@ export default function HomePage() {
         <div className="hero-enter mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-5">
             <h1 className="font-display text-4xl font-semibold leading-[1.08] text-ink sm:text-5xl">
-              Group plans that leave the chat.
+              The easiest way for friends to plan outings together.
             </h1>
             <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Pick a preset, drop one Assemble link in the group chat, and watch
-              dates, spots, and bring lists settle in real time.
+              Whether it&apos;s a picnic, movie night, or birthday dinner,
+              Assemble replaces chaotic group-chat debates with one live room
+              for dates, locations, RSVPs, and shared checklists.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -56,7 +57,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-4 text-sm text-ink-muted">
-              Friends join with their name in one tap—no account needed to vote.
+              Friends join with their name in one tap. No account needed to vote.
             </p>
           </div>
 

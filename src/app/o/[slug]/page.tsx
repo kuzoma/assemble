@@ -25,7 +25,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${snapshot.outing.title} — Assemble`,
+    title: `${snapshot.outing.title} | Assemble`,
     description: `Join ${snapshot.outing.title} on Assemble to RSVP, vote on dates & spots, and claim bring-list items.`,
   };
 }
