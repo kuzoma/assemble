@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Mail } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Mail } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { syncAllLocalSessionsToAccount } from "@/lib/supabase/session-storage";
 
@@ -286,9 +286,10 @@ export function AuthForm({ nextPath }: AuthFormProps) {
                 setErrorMessage(null);
                 setInfoMessage(null);
               }}
-              className="text-xs font-medium text-ink-secondary underline hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
             >
-              Prefer no password? Email me a one-click sign-in link
+              <Mail aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
+              <span>Prefer no password? Email me a one-click sign-in link</span>
             </button>
           ) : (
             <button
@@ -298,9 +299,13 @@ export function AuthForm({ nextPath }: AuthFormProps) {
                 setErrorMessage(null);
                 setInfoMessage(null);
               }}
-              className="text-xs font-medium text-ink-secondary underline hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
             >
-              Use email and password instead
+              <KeyRound
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-accent"
+              />
+              <span>Use email and password instead</span>
             </button>
           )}
         </div>

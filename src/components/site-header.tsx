@@ -9,7 +9,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-2 text-ink"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-1 text-ink sm:gap-2.5 sm:pr-2"
         >
           <span
             aria-hidden="true"
@@ -31,11 +31,11 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="flex shrink-0 items-center gap-1.5 sm:gap-2.5"
+          className="flex shrink-0 items-center gap-1.5 sm:gap-2"
         >
           <Link
             href="/o/demo-beach-day"
-            className="btn-press hidden min-h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] px-3 text-sm font-medium text-ink-secondary hover:bg-subtle hover:text-ink md:inline-flex"
+            className="btn-press hidden min-h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] px-3 text-sm font-medium text-ink-secondary hover:bg-subtle hover:text-ink lg:inline-flex"
           >
             Live demo
           </Link>
@@ -44,14 +44,14 @@ export function SiteHeader() {
 
           <Link
             href="/new"
-            className="btn-press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] bg-ink px-3 text-sm font-medium text-ink-on-accent hover:opacity-90 sm:px-4"
+            className="btn-press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] bg-ink px-2.5 text-sm font-medium text-ink-on-accent hover:opacity-90 sm:px-4"
           >
             <Plus
               aria-hidden="true"
               className="h-4 w-4 shrink-0"
               strokeWidth={2}
             />
-            <span className="sm:hidden">Assemble</span>
+            <span className="sm:hidden">New</span>
             <span className="hidden sm:inline">New Assemble</span>
           </Link>
         </nav>

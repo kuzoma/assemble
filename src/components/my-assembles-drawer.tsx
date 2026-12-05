@@ -6,6 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   CalendarClock,
   CalendarPlus,
+  ChevronDown,
   Layers,
   LogIn,
   LogOut,
@@ -45,12 +46,15 @@ interface JoinedAccountRow {
 
 export function MyAssemblesDrawer() {
   const [open, setOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [headerLoginHref, setHeaderLoginHref] = useState("/login");
   const [user, setUser] = useState<User | null>(null);
   const [items, setItems] = useState<DrawerAssembleItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const accountWrapRef = useRef<HTMLDivElement | null>(null);
 
   const loadMyAssembles = useCallback(async (activeUser: User | null) => {
     setLoading(true);
@@ -184,9 +188,46 @@ export function MyAssemblesDrawer() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+
+    function onPointerDown(e: MouseEvent) {
+      if (
+        accountWrapRef.current &&
+        !accountWrapRef.current.contains(e.target as Node)
+      ) {
+        setAccountMenuOpen(false);
+      }
+    }
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setAccountMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [accountMenuOpen]);
+
+  function refreshHeaderLoginHref() {
+    if (typeof window === "undefined") return;
+    const path = window.location.pathname;
+    setHeaderLoginHref(
+      path && path !== "/" && path !== "/login"
+        ? `/login?next=${encodeURIComponent(path)}`
+        : "/login"
+    );
+  }
+
   async function handleSignOut() {
     const supabase = getSupabaseBrowserClient();
     await supabase.auth.signOut();
+    setAccountMenuOpen(false);
     setUser(null);
     void loadMyAssembles(null);
   }
@@ -201,6 +242,9 @@ export function MyAssemblesDrawer() {
     open && typeof window !== "undefined" ? window.location.pathname : "/";
   const loginHref = `/login?next=${encodeURIComponent(currentPath)}`;
 
+  const userInitial = (user?.email?.[0] ?? "A").toUpperCase();
+  const userHandle = user?.email?.split("@")[0] ?? "Account";
+
   return (
     <>
       <button
@@ -208,21 +252,104 @@ export function MyAssemblesDrawer() {
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-label="My Assembles"
         onClick={() => {
+          setAccountMenuOpen(false);
           setOpen(true);
           void loadMyAssembles(user);
         }}
-        className="btn-press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-hairline bg-surface px-2.5 text-sm font-medium text-ink hover:border-border-strong sm:px-3.5"
+        className={`btn-press min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] px-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink sm:px-3 ${
+          items.length > 0 || user ? "inline-flex" : "hidden sm:inline-flex"
+        }`}
       >
-        <Layers aria-hidden="true" className="h-4 w-4 text-ink-secondary" />
+        <Layers aria-hidden="true" className="h-4 w-4 shrink-0" />
         <span className="hidden sm:inline">My Assembles</span>
-        <span className="sm:hidden">Plans</span>
         {items.length > 0 ? (
           <span className="rounded-full bg-subtle px-1.5 py-0.5 text-xs font-semibold text-ink tabular-nums">
             {items.length}
           </span>
         ) : null}
       </button>
+
+      {user ? (
+        <div ref={accountWrapRef} className="relative">
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={accountMenuOpen}
+            onClick={() => setAccountMenuOpen((prev) => !prev)}
+            className="btn-press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-hairline bg-surface px-2.5 text-sm font-medium text-ink transition-colors hover:border-border-strong sm:px-3"
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent-border bg-accent-soft text-xs font-semibold text-accent-ink">
+              {userInitial}
+            </span>
+            <span className="hidden max-w-[11ch] truncate sm:inline">
+              {userHandle}
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              className="h-3.5 w-3.5 text-ink-muted"
+            />
+          </button>
+
+          {accountMenuOpen ? (
+            <div
+              role="menu"
+              className="absolute right-0 mt-2 w-60 rounded-[var(--radius-card)] border border-hairline bg-surface p-2 shadow-xl"
+            >
+              <div className="border-b border-hairline px-3 py-2">
+                <p className="text-[11px] font-medium text-ink-muted">
+                  Signed in as
+                </p>
+                <p className="truncate text-xs font-semibold text-ink">
+                  {user.email}
+                </p>
+              </div>
+              <div className="mt-1 space-y-0.5">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAccountMenuOpen(false);
+                    setOpen(true);
+                    void loadMyAssembles(user);
+                  }}
+                  className="flex min-h-9 w-full items-center justify-between rounded-lg px-3 text-left text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Layers aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>My Assembles</span>
+                  </span>
+                  {items.length > 0 ? (
+                    <span className="rounded-full bg-subtle px-1.5 py-0.5 text-[11px] font-semibold text-ink tabular-nums">
+                      {items.length}
+                    </span>
+                  ) : null}
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => void handleSignOut()}
+                  className="flex min-h-9 w-full items-center gap-2 rounded-lg px-3 text-left text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-danger"
+                >
+                  <LogOut aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>Sign out</span>
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : (
+        <Link
+          href={headerLoginHref}
+          onMouseEnter={refreshHeaderLoginHref}
+          onFocus={refreshHeaderLoginHref}
+          onTouchStart={refreshHeaderLoginHref}
+          className="btn-press inline-flex min-h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-hairline bg-surface px-3 text-sm font-medium text-ink transition-colors hover:border-border-strong hover:bg-subtle/60 sm:px-3.5"
+        >
+          <span>Sign in</span>
+        </Link>
+      )}
 
       {open ? (
         <div className="fixed inset-0 z-50 flex justify-end">
@@ -428,7 +555,7 @@ export function MyAssemblesDrawer() {
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-accent-ink underline hover:opacity-80"
+                            className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-accent-border bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-ink transition-opacity hover:opacity-85"
                           >
                             <CalendarPlus
                               aria-hidden="true"
