@@ -21,7 +21,10 @@ import { JoinAndCrewSection } from "@/components/room/join-and-crew-section";
 import { NotesAndComments } from "@/components/room/notes-and-comments";
 import { PollSection } from "@/components/room/poll-section";
 import { useRealtimeOuting } from "@/hooks/use-realtime-outing";
-import { downloadOutingIcs } from "@/lib/ics";
+import {
+  buildGoogleCalendarUrl,
+  downloadOutingIcs,
+} from "@/lib/ics";
 import { getPresetById, type AccentKey } from "@/lib/presets";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
@@ -73,12 +76,16 @@ export function OutingRoomShell({
 
   const outingId = initialSnapshot?.outing.id ?? null;
 
-  // Verify saved browser session (or ?host= recovery link) against hashed tokens in Postgres
+  // Verify saved browser session, ?host= recovery link, OR signed-in Supabase account
   useEffect(() => {
     if (!outingId) return;
     let cancelled = false;
 
     async function verifySession() {
+      const supabase = getSupabaseBrowserClient();
+      const { data: userRes } = await supabase.auth.getUser();
+      const signedInUser = userRes.user ?? null;
+
       const stored = getRoomSession(slug);
       const candidateHostToken = recoveryHostToken || stored.hostToken || null;
 
@@ -87,10 +94,9 @@ export function OutingRoomShell({
         window.history.replaceState(null, "", window.location.pathname);
       }
 
-      if (!candidateHostToken && !stored.participantId) return;
+      if (!signedInUser && !candidateHostToken && !stored.participantId) return;
 
       try {
-        const supabase = getSupabaseBrowserClient();
         const { data } = await supabase.rpc("verify_outing_session", {
           p_outing_id: outingId,
           p_host_token: candidateHostToken,
@@ -106,25 +112,25 @@ export function OutingRoomShell({
           host_participant_id: string | null;
         };
 
-        if (verified.valid_participant_id && stored.guestToken) {
+        if (verified.valid_participant_id) {
           setCurrentParticipantId(verified.valid_participant_id);
-          setGuestToken(stored.guestToken);
+          setGuestToken(stored.guestToken ?? "jwt-authenticated");
         }
 
-        if (verified.is_host && candidateHostToken) {
+        if (verified.is_host) {
           setIsHost(true);
-          setHostToken(candidateHostToken);
+          setHostToken(candidateHostToken ?? "jwt-authenticated");
 
           if (!verified.valid_participant_id && verified.host_participant_id) {
             const recoveredGuestToken = generateRandomToken(24);
             await supabase.rpc("recover_host_participant_session", {
               p_outing_id: outingId,
-              p_host_token: candidateHostToken,
+              p_host_token: candidateHostToken ?? "jwt-authenticated",
               p_new_guest_token: recoveredGuestToken,
             });
             if (!cancelled) {
               saveRoomSession(slug, {
-                hostToken: candidateHostToken,
+                ...(candidateHostToken ? { hostToken: candidateHostToken } : {}),
                 participantId: verified.host_participant_id,
                 guestToken: recoveredGuestToken,
               });
@@ -139,8 +145,14 @@ export function OutingRoomShell({
     }
 
     void verifySession();
+    const supabase = getSupabaseBrowserClient();
+    const { data: authSub } = supabase.auth.onAuthStateChange(() => {
+      void verifySession();
+    });
+
     return () => {
       cancelled = true;
+      authSub.subscription.unsubscribe();
     };
   }, [outingId, recoveryHostToken, slug]);
 
@@ -623,22 +635,43 @@ export function OutingRoomShell({
 
             <div className="flex flex-wrap items-center gap-2">
               {showCalendarButton ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    downloadOutingIcs(
+                <>
+                  <a
+                    href={buildGoogleCalendarUrl(
                       outing,
-                      `${window.location.origin}/o/${slug}`
-                    )
-                  }
-                  className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-border-strong bg-surface px-3.5 text-xs font-medium text-ink hover:border-accent"
-                >
-                  <CalendarPlus aria-hidden="true" className="h-4 w-4 text-accent" />
-                  <span>Add to calendar (.ics)</span>
-                </button>
+                      typeof window !== "undefined"
+                        ? `${window.location.origin}/o/${slug}`
+                        : `https://assemble.app/o/${slug}`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-border-strong bg-surface px-3.5 text-xs font-medium text-ink hover:border-accent"
+                  >
+                    <CalendarPlus
+                      aria-hidden="true"
+                      className="h-4 w-4 text-accent"
+                    />
+                    <span>Add to Google Calendar</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadOutingIcs(
+                        outing,
+                        `${window.location.origin}/o/${slug}`
+                      )
+                    }
+                    className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-hairline bg-surface px-3 text-xs font-medium text-ink-secondary hover:border-accent hover:text-ink"
+                  >
+                    <span>.ics file</span>
+                  </button>
+                </>
               ) : null}
 
-              {isHost && hostToken && slug !== DEMO_SLUG ? (
+              {isHost &&
+              hostToken &&
+              hostToken !== "jwt-authenticated" &&
+              slug !== DEMO_SLUG ? (
                 <button
                   type="button"
                   onClick={handleCopyHostRecovery}

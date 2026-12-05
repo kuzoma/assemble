@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { MyAssemblesDrawer } from "@/components/my-assembles-drawer";
 
 export function SiteHeader() {
   return (
@@ -30,15 +31,17 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="flex shrink-0 items-center gap-1.5 sm:gap-3"
+          className="flex shrink-0 items-center gap-1.5 sm:gap-2.5"
         >
           <Link
             href="/o/demo-beach-day"
-            className="btn-press inline-flex min-h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] px-2.5 text-sm font-medium text-ink-secondary hover:bg-subtle hover:text-ink sm:px-3.5"
+            className="btn-press hidden min-h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] px-3 text-sm font-medium text-ink-secondary hover:bg-subtle hover:text-ink md:inline-flex"
           >
-            <span className="sm:hidden">Demo</span>
-            <span className="hidden sm:inline">Live demo</span>
+            Live demo
           </Link>
+
+          <MyAssemblesDrawer />
+
           <Link
             href="/new"
             className="btn-press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] bg-ink px-3 text-sm font-medium text-ink-on-accent hover:opacity-90 sm:px-4"

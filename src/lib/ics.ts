@@ -125,6 +125,50 @@ export function buildOutingIcs(outing: OutingRow, roomUrl: string): string {
   return lines.join("\r\n");
 }
 
+export function buildGoogleCalendarUrl(
+  outing: OutingRow,
+  roomUrl: string
+): string {
+  const parsedStart = tryParseOutingDate(outing.confirmed_date);
+  let datesParam: string;
+
+  if (parsedStart) {
+    const end = new Date(parsedStart.getTime() + 2 * 60 * 60 * 1000);
+    datesParam = `${formatUtcTimestamp(parsedStart)}/${formatUtcTimestamp(end)}`;
+  } else {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dayAfter = new Date(tomorrow);
+    dayAfter.setDate(dayAfter.getDate() + 1);
+    datesParam = `${formatAllDayDate(tomorrow)}/${formatAllDayDate(dayAfter)}`;
+  }
+
+  const detailLines: string[] = [];
+  if (outing.confirmed_date) {
+    detailLines.push(`When: ${outing.confirmed_date}`);
+  }
+  if (outing.confirmed_location) {
+    detailLines.push(`Where: ${outing.confirmed_location}`);
+  }
+  if (outing.notes.trim()) {
+    detailLines.push("", outing.notes.trim());
+  }
+  detailLines.push("", `Assemble room: ${roomUrl}`);
+
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: outing.title,
+    dates: datesParam,
+    details: detailLines.join("\n"),
+  });
+
+  if (outing.confirmed_location) {
+    params.set("location", outing.confirmed_location);
+  }
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
 export function downloadOutingIcs(outing: OutingRow, roomUrl: string) {
   const content = buildOutingIcs(outing, roomUrl);
   const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });

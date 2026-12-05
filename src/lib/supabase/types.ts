@@ -16,14 +16,12 @@ export interface OutingRow {
   confirmed_date: string | null;
   confirmed_location: string | null;
   notes: string;
-  host_user_id: string | null;
   created_at: string;
 }
 
 export interface ParticipantRow {
   id: string;
   outing_id: string;
-  user_id: string | null;
   display_name: string;
   avatar_color: AccentKey;
   rsvp_status: RsvpStatus;
@@ -66,6 +64,16 @@ export interface CommentRow {
   outing_id: string;
   participant_id: string;
   body: string;
+  created_at: string;
+}
+
+export interface AccountOutingRow {
+  id: string;
+  user_id: string;
+  outing_id: string;
+  participant_id: string | null;
+  is_host: boolean;
+  last_opened_at: string;
   created_at: string;
 }
 

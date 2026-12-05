@@ -857,3 +857,44 @@ grant execute on function
   public.host_lock_poll_option(uuid, text, uuid),
   public.host_set_outing_status(uuid, text, text, boolean)
 to anon, authenticated;
+
+
+-- ============================================================================
+-- v1.1 Optional User Accounts & Synced "My Assembles" (RLS-Isolated Ownership)
+-- ============================================================================
+
+drop index if exists public.outings_host_user_id_idx;
+drop index if exists public.participants_user_id_idx;
+alter table public.outings drop column if exists host_user_id;
+alter table public.participants drop column if exists user_id;
+
+create table if not exists public.account_outings (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  outing_id uuid not null references public.outings(id) on delete cascade,
+  participant_id uuid references public.participants(id) on delete set null,
+  is_host boolean not null default false,
+  last_opened_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  unique (user_id, outing_id)
+);
+
+create index if not exists account_outings_user_id_idx
+  on public.account_outings (user_id, last_opened_at desc);
+create index if not exists account_outings_outing_id_idx
+  on public.account_outings (outing_id);
+create index if not exists account_outings_participant_id_idx
+  on public.account_outings (participant_id);
+
+alter table public.account_outings enable row level security;
+
+revoke all on public.account_outings from anon;
+grant select, delete on public.account_outings to authenticated;
+
+create policy account_outings_select_own on public.account_outings
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy account_outings_delete_own on public.account_outings
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
