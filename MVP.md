@@ -61,7 +61,7 @@
 | **Get-Together** | Warm Terracotta | Date Poll, Activity/Spot Vote, Bring List, Notes | Drinks, Snacks |
 | **Party** | Vibrant Rose | Date & Location, Bring List, Notes | Ice, Drinks, Cups, Playlist, Snacks |
 | **Game Outing** | Crisp Cobalt | Date Poll, Game/Venue Vote, Bring List, Notes | Extra Controllers, Board Games, Snacks |
-| **Picnic** | Fresh Sage | Date Poll, Park Vote, Bring List, Notes | Blankets, Basket, Drinks, Outdoor Games |
+| **Picnic** | Gingham Red | Date Poll, Park Vote, Bring List, Notes | Blankets, Basket, Drinks, Outdoor Games |
 | **Custom** | User-picked | User toggles any blocks on/off | Blank |
 
 ---

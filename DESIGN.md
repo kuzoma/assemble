@@ -47,7 +47,7 @@ All colors flow through CSS custom properties declared in `:root` (zero raw hex 
 | `get-together` | Get-Together | `#B45309` | `#92400E` | `#FFFBEB` | `#FDE68A` | `#78350F` |
 | `party` | Party | `#BE185D` | `#9D174D` | `#FFF1F2` | `#FECDD3` | `#831843` |
 | `game-outing` | Game Outing | `#1D4ED8` | `#1E40AF` | `#EFF6FF` | `#BFDBFE` | `#1E3A8A` |
-| `picnic` | Picnic | `#2F6F4E` | `#23533A` | `#ECFDF5` | `#A7F3D0` | `#1B4332` |
+| `picnic` | Picnic | `#C81E1E` | `#991B1B` | `#FEF2F2` | `#FECACA` | `#7F1D1D` |
 | `custom` | Custom | `#334155` | `#1E293B` | `#F1F5F9` | `#CBD5E1` | `#0F172A` |
 
 ---

@@ -18,7 +18,8 @@ export type AccentKey =
   | "rose"
   | "cobalt"
   | "sage"
-  | "slate";
+  | "slate"
+  | "red";
 
 export interface AccentPalette {
   key: AccentKey;
@@ -126,6 +127,15 @@ export const ACCENT_PALETTES: Record<AccentKey, AccentPalette> = {
     accentSoft: "#F1F5F9",
     accentBorder: "#CBD5E1",
     accentInk: "#0F172A",
+  },
+  red: {
+    key: "red",
+    label: "Picnic Gingham Red",
+    accent: "#C81E1E",
+    accentHover: "#991B1B",
+    accentSoft: "#FEF2F2",
+    accentBorder: "#FECACA",
+    accentInk: "#7F1D1D",
   },
 };
 
@@ -250,7 +260,7 @@ export const OUTING_PRESETS: OutingPreset[] = [
     id: "picnic",
     name: "Picnic",
     summary: "Choose a park lawn, coordinate blankets and baskets, and check who is coming.",
-    accentKey: "sage",
+    accentKey: "red",
     iconName: "ShoppingBasket",
     defaultBlocks: ["date_poll", "place_poll", "bring_list", "notes"],
     starterItems: ["Picnic blankets", "Basket & plates", "Chilled drinks", "Outdoor games"],

@@ -44,7 +44,8 @@ create table if not exists public.outings (
       'rose',
       'cobalt',
       'sage',
-      'slate'
+      'slate',
+      'red'
     )
   ),
   status text not null default 'planning' check (
@@ -73,7 +74,8 @@ create table if not exists public.participants (
       'rose',
       'cobalt',
       'sage',
-      'slate'
+      'slate',
+      'red'
     )
   ),
   rsvp_status text not null default 'going' check (

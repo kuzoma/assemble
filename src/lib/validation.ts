@@ -20,6 +20,7 @@ export const createOutingSchema = z.object({
     "cobalt",
     "sage",
     "slate",
+    "red",
   ]),
   title: z
     .string()
