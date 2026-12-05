@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KeyRound, Lock, ShieldCheck, Users } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Security & Privacy Policy | Assemble",
@@ -9,142 +10,111 @@ export const metadata: Metadata = {
 
 export default function SecurityPolicyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">
-      <div className="flex flex-wrap items-center gap-2 border-b border-hairline pb-5 text-xs font-medium">
+    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16">
+      {/* Segmented legal navigation */}
+      <div className="inline-flex rounded-[var(--radius-control)] border border-hairline bg-subtle p-1 text-xs font-medium">
         <Link
           href="/legal/cookies"
-          className="rounded-lg border border-hairline bg-surface px-3 py-1.5 text-ink-secondary hover:border-border-strong hover:text-ink"
+          className="rounded-lg px-3.5 py-2 text-ink-secondary transition-colors hover:text-ink"
         >
-          Cookie &amp; Storage Policy
+          Cookie &amp; storage policy
         </Link>
-        <span className="rounded-lg bg-ink px-3 py-1.5 text-ink-on-accent">
-          Security &amp; Privacy Policy
+        <span className="rounded-lg bg-surface px-3.5 py-2 text-ink shadow-xs">
+          Security &amp; privacy
         </span>
       </div>
 
-      <h1 className="mt-7 font-display text-3xl font-semibold text-ink sm:text-4xl">
-        Security &amp; Privacy Policy
-      </h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        Draft policy effective December 5, 2026
-      </p>
+      <header className="mt-7 max-w-2xl">
+        <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+          Security &amp; Privacy Policy
+        </h1>
+        <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
+          Assemble is architected around data minimization, one-way token
+          hashing, and strict PostgreSQL Row-Level Security so group planning
+          stays private and safe.
+        </p>
+        <p className="mt-2 text-xs text-ink-muted">
+          Effective December 5, 2026 (Draft for legal review)
+        </p>
+      </header>
 
-      <div className="mt-5 rounded-[var(--radius-control)] border border-hairline bg-subtle/70 p-4 text-xs leading-relaxed text-ink-secondary">
-        <strong className="font-semibold text-ink">Draft Notice:</strong> This
-        document outlines Assemble&apos;s security and privacy practices in
-        plain language. Review with legal counsel and add your production
-        contact details before commercial use.
-      </div>
-
-      <div className="mt-8 space-y-8 text-base leading-relaxed text-ink-secondary">
-        <section className="space-y-2.5">
-          <h2 className="font-display text-xl font-semibold text-ink">
-            1. Data Minimization
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <section className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-accent-border bg-accent-soft text-accent-ink">
+            <Users aria-hidden="true" className="h-4.5 w-4.5" />
+          </span>
+          <h2 className="mt-4 font-display text-lg font-semibold text-ink">
+            Minimal Data by Design
           </h2>
-          <p className="max-w-[68ch]">
-            Assemble collects only what is required for friends to coordinate
-            plans:
-          </p>
-          <ul className="max-w-[68ch] list-disc space-y-1.5 pl-5">
-            <li>
-              <strong className="font-medium text-ink">
-                Without an account:
-              </strong>{" "}
-              You provide only an outing title, display name or nickname, poll
-              choices, votes, checklist items, and optional room notes. No email
-              address, phone number, or password is required.
-            </li>
-            <li>
-              <strong className="font-medium text-ink">
-                Optional account sign-in:
-              </strong>{" "}
-              If you choose to sign in at <code>/login</code>, your email
-              address (and optional password) is used solely to authenticate you
-              and sync your My Assembles list across devices.
-            </li>
-          </ul>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-display text-xl font-semibold text-ink">
-            2. Technical Security Controls
-          </h2>
-          <ul className="max-w-[68ch] list-disc space-y-2 pl-5">
-            <li>
-              <strong className="font-medium text-ink">
-                Password &amp; JWT Security:
-              </strong>{" "}
-              Passwords are never stored or logged by Assemble&apos;s app code.
-              Authentication runs on Supabase Auth with <code>bcrypt</code>{" "}
-              password hashing, TLS encryption in transit, short-lived signed
-              JWT tokens, and optional passwordless email sign-in links.
-            </li>
-            <li>
-              <strong className="font-medium text-ink">
-                SHA-256 Hashed Room Tokens:
-              </strong>{" "}
-              Guest and host room tokens are hashed with one-way SHA-256 inside
-              an unexposed <code>private</code> PostgreSQL schema. Raw tokens
-              are never exposed in public queries.
-            </li>
-            <li>
-              <strong className="font-medium text-ink">
-                Row-Level Security (RLS) Isolation:
-              </strong>{" "}
-              Synced account rooms live in <code>account_outings</code> behind
-              strict PostgreSQL RLS (<code>auth.uid() = user_id</code>). Logged-out
-              visitors cannot read that table, and one signed-in user can never
-              view or modify another user&apos;s list.
-            </li>
-            <li>
-              <strong className="font-medium text-ink">
-                No Private Identifiers in Shared Rooms:
-              </strong>{" "}
-              Public room records never expose user email addresses or account
-              UUIDs. Visitors with a room link see only the display names chosen
-              for that outing.
-            </li>
-            <li>
-              <strong className="font-medium text-ink">
-                Proxied Place Search &amp; Maps:
-              </strong>{" "}
-              Location autocomplete and inline map tiles are fetched through
-              Assemble&apos;s server-side routes (<code>/api/places</code> and{" "}
-              <code>/api/map-tile</code>) rather than loading third-party
-              tracking scripts or external iframes in your browser.
-            </li>
-          </ul>
-        </section>
-
-        <section className="space-y-2.5">
-          <h2 className="font-display text-xl font-semibold text-ink">
-            3. Shared Links &amp; Room Locking
-          </h2>
-          <p className="max-w-[68ch]">
-            Anyone with an Assemble room&apos;s unguessable URL (
-            <code>/o/[slug]</code>) can view that plan. Share room links only
-            with invited friends, avoid posting sensitive codes or financial
-            details in public comments, and use the host{" "}
-            <strong className="font-medium text-ink">Lock room</strong> toggle
-            once your crew is finalized.
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Creating or joining an Assemble room requires only a room title and
+            display name. Email addresses are collected only when you choose to
+            sign in at{" "}
+            <code className="rounded bg-subtle px-1.5 py-0.5 text-xs text-ink">
+              /login
+            </code>{" "}
+            to sync your rooms across devices.
           </p>
         </section>
 
-        <section className="space-y-2.5">
-          <h2 className="font-display text-xl font-semibold text-ink">
-            4. Data Removal &amp; Contact
+        <section className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-accent-border bg-accent-soft text-accent-ink">
+            <KeyRound aria-hidden="true" className="h-4.5 w-4.5" />
+          </span>
+          <h2 className="mt-4 font-display text-lg font-semibold text-ink">
+            Password &amp; Token Hashing
           </h2>
-          <p className="max-w-[68ch]">
-            Signed-in users can remove rooms from their My Assembles drawer at
-            any time. Assemble never sells personal data or shares outing data
-            with advertisers. To report a security vulnerability or request
-            account deletion, use the repository contact and security advisory
-            channels on{" "}
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Account passwords are hashed with{" "}
+            <code className="rounded bg-subtle px-1.5 py-0.5 text-xs text-ink">
+              bcrypt
+            </code>{" "}
+            by Supabase Auth and never touch Assemble&apos;s app code. Anonymous
+            host and guest tokens are SHA-256 hashed inside an unexposed{" "}
+            <code className="rounded bg-subtle px-1.5 py-0.5 text-xs text-ink">
+              private
+            </code>{" "}
+            database schema.
+          </p>
+        </section>
+
+        <section className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-accent-border bg-accent-soft text-accent-ink">
+            <ShieldCheck aria-hidden="true" className="h-4.5 w-4.5" />
+          </span>
+          <h2 className="mt-4 font-display text-lg font-semibold text-ink">
+            Owner-Only Row-Level Security
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Synced account rooms live in{" "}
+            <code className="rounded bg-subtle px-1.5 py-0.5 text-xs text-ink">
+              account_outings
+            </code>{" "}
+            behind strict PostgreSQL RLS (
+            <code className="rounded bg-subtle px-1.5 py-0.5 text-xs text-ink">
+              auth.uid() = user_id
+            </code>
+            ). Public room tables never expose account UUIDs or email addresses,
+            and map queries are proxied server-side.
+          </p>
+        </section>
+
+        <section className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-accent-border bg-accent-soft text-accent-ink">
+            <Lock aria-hidden="true" className="h-4.5 w-4.5" />
+          </span>
+          <h2 className="mt-4 font-display text-lg font-semibold text-ink">
+            Shared Links &amp; Data Control
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Rooms are visible only via their unguessable link, and hosts can
+            lock rooms once finalized. Assemble never sells personal data. You
+            can remove synced rooms in one click or request deletion via{" "}
             <a
               href="https://github.com/kuzoma/assemble"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-ink underline hover:opacity-80"
+              className="font-medium text-ink transition-colors hover:text-accent-ink"
             >
               github.com/kuzoma/assemble
             </a>

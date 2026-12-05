@@ -43,7 +43,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Preset & custom accent scopes — zero literal hex needed in components */
+/* Preset & custom accent scopes : zero literal hex needed in components */
 [data-accent="teal"] {
   --accent: #0e7490;
   --accent-hover: #155e75;
@@ -173,7 +173,7 @@ a {
   text-underline-offset: 0.22em;
 }
 
-/* Instant accessible focus ring — never obscured */
+/* Instant accessible focus ring : never obscured */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -210,8 +210,8 @@ textarea,
   border-radius: 9999px;
 }
 
-/* Blur & Depth motion system — optical blur entrance, elevated offset shadows, frosted glass */
-header {
+/* Blur & Depth motion system: optical blur entrance, elevated offset shadows, frosted glass */
+.site-header {
   background-color: color-mix(in srgb, var(--bg-canvas) 78%, transparent);
   backdrop-filter: blur(18px) saturate(1.35);
   box-shadow: 0 4px 20px -10px rgba(22, 21, 20, 0.08);
@@ -306,7 +306,7 @@ header {
   transform: translate(14px, 2px) rotate(6deg);
 }
 
-/* Sub-options drawer — hidden on desktop until hover or keyboard focus */
+/* Sub-options drawer : hidden on desktop until hover or keyboard focus */
 .preset-drawer {
   display: grid;
   grid-template-rows: 0fr;

@@ -5,7 +5,7 @@ import { MyAssemblesDrawer } from "@/components/my-assembles-drawer";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+    <header className="site-header sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
