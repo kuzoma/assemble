@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Outfit, Work_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
@@ -42,9 +43,22 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="border-t border-hairline bg-canvas">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p>Assemble. Collaborative outing plans for friend groups.</p>
-            <p>No signup required to join or vote.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/legal/cookies"
+                className="hover:text-ink underline"
+              >
+                Cookie &amp; Storage Policy
+              </Link>
+              <Link
+                href="/legal/security"
+                className="hover:text-ink underline"
+              >
+                Security &amp; Privacy
+              </Link>
+            </div>
           </div>
         </footer>
       </body>
