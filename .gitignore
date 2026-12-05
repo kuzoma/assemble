@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+*three-node logo.png
 
 # debug
 npm-debug.log*

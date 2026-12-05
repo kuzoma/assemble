@@ -1,5 +1,7 @@
 # Assemble
 
+<img src="./public/brand/assemble-logo.png" alt="Assemble logo" width="120" />
+
 **Group plans that actually leave the chat.**
 
 Assemble is a real-time collaborative web app for friend groups to plan outings, hangouts, and group activities without getting buried in a messy group chat—and without forcing everyone to create an account just to vote.
