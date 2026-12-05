@@ -201,11 +201,11 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
     >
       <div className="max-w-2xl">
         <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-          Create an outing
+          Create an Assemble room
         </h1>
         <p className="mt-2 text-base text-ink-secondary">
-          Choose a preset, name the plan, and pick which blocks appear in your
-          shared room.
+          Choose a preset, name the plan, and pick which blocks appear when
+          your crew opens the link.
         </p>
       </div>
 
@@ -421,7 +421,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
             className="rounded-[var(--radius-card)] border border-hairline bg-surface p-5 sm:p-6"
           >
             <legend className="px-1 text-sm font-medium text-ink">
-              Room blocks
+              Assemble room blocks
             </legend>
             <p className="mt-0.5 text-sm text-ink-secondary">
               Switch on the tools this outing needs.
@@ -580,10 +580,12 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
               disabled={isSubmitting}
               className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-accent px-6 text-base font-medium text-ink-on-accent hover:bg-accent-hover disabled:opacity-50"
             >
-              <span>{isSubmitting ? "Saving outing..." : "Create outing room"}</span>
+              <span>
+                {isSubmitting ? "Assembling room..." : "Create Assemble room"}
+              </span>
             </button>
             <p className="text-xs text-ink-muted">
-              Saves to your live database with an unguessable invite link.
+              Generates an unguessable Assemble link for your crew.
             </p>
           </div>
         </form>
@@ -600,7 +602,7 @@ export function CreateOutingForm({ initialPresetId }: CreateOutingFormProps) {
               </span>
               <div>
                 <p className="text-xs font-medium text-accent-ink">
-                  {activePreset.name} room preview
+                  {activePreset.name} Assemble room
                 </p>
                 <p className="text-xs text-ink-secondary">
                   {ACCENT_PALETTES[activeAccentKey].label}

@@ -18,8 +18,9 @@ export async function generateMetadata({
 
   if (!snapshot) {
     return {
-      title: "Outing Room — Assemble",
-      description: "Vote on dates, pick a spot, and claim items on the shared bring list.",
+      title: "Assemble Room",
+      description:
+        "Vote on dates, pick a spot, and claim items on the shared bring list.",
     };
   }
 

@@ -48,8 +48,8 @@ export function SiteHeader() {
               className="h-4 w-4 shrink-0"
               strokeWidth={2}
             />
-            <span className="sm:hidden">New outing</span>
-            <span className="hidden sm:inline">Start an outing</span>
+            <span className="sm:hidden">Assemble</span>
+            <span className="hidden sm:inline">New Assemble</span>
           </Link>
         </nav>
       </div>

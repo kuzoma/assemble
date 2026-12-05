@@ -35,7 +35,7 @@ export default function HomePage() {
               Group plans that leave the chat.
             </h1>
             <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Pick an outing preset, drop one link in the group chat, and watch
+              Pick a preset, drop one Assemble link in the group chat, and watch
               dates, spots, and bring lists settle in real time.
             </p>
 
@@ -45,7 +45,7 @@ export default function HomePage() {
                 className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-ink px-5 text-base font-medium text-ink-on-accent hover:opacity-90"
               >
                 <Plus aria-hidden="true" className="h-4 w-4" strokeWidth={2.2} />
-                <span>Create an outing</span>
+                <span>Assemble your crew</span>
               </Link>
               <Link
                 href="/o/demo-beach-day"
@@ -74,7 +74,7 @@ export default function HomePage() {
           </h2>
           <p className="mt-2.5 text-base text-ink-secondary">
             Each preset sets a clean accent palette and loads sensible starter
-            blocks. Hover any preset to peek inside, or open it to customize.
+            blocks for your Assemble room. Hover any card to peek inside.
           </p>
         </div>
 

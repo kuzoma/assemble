@@ -111,7 +111,7 @@ export function JoinAndCrewSection({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display text-base font-semibold text-ink">
-                    Join this outing
+                    Join this Assemble
                   </h2>
                   <p className="text-xs text-ink-secondary">
                     {joinPromptMessage ||
@@ -208,7 +208,7 @@ export function JoinAndCrewSection({
                       className="btn-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-accent px-4 text-sm font-medium text-ink-on-accent hover:bg-accent-hover disabled:opacity-50"
                     >
                       <UserPlus aria-hidden="true" className="h-4 w-4" />
-                      <span>{isJoining ? "Joining..." : "Join outing"}</span>
+                      <span>{isJoining ? "Joining..." : "Join Assemble"}</span>
                     </button>
                   </div>
                 ) : (

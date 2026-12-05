@@ -8,8 +8,8 @@ export default function NotFound() {
         Page not on the map
       </h1>
       <p className="mt-3 text-base text-ink-secondary">
-        That link may have been mistyped or moved. Head back home or start a
-        fresh outing room in seconds.
+        That link may have been mistyped or moved. Head back home or open a
+        fresh Assemble room in seconds.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
@@ -23,7 +23,7 @@ export default function NotFound() {
           className="btn-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 text-sm font-medium text-ink-on-accent hover:opacity-90"
         >
           <Plus aria-hidden="true" className="h-4 w-4" />
-          <span>Start an outing</span>
+          <span>Create Assemble room</span>
         </Link>
       </div>
     </div>

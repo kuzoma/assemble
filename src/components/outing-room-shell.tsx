@@ -511,11 +511,11 @@ export function OutingRoomShell({
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
         <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-          Outing room not found
+          Assemble room not found
         </h1>
         <p className="mt-2.5 text-base text-ink-secondary">
-          Check that the invite link was copied completely, or create a new
-          outing room in seconds.
+          Check that the Assemble link was copied completely, or start a new
+          room in seconds.
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
@@ -523,7 +523,7 @@ export function OutingRoomShell({
             className="btn-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 text-sm font-medium text-ink-on-accent"
           >
             <Plus aria-hidden="true" className="h-4 w-4" />
-            <span>Create an outing</span>
+            <span>Create Assemble room</span>
           </Link>
           <Link
             href="/o/demo-beach-day"
@@ -573,7 +573,7 @@ export function OutingRoomShell({
     >
       {/* Polite screen-reader announcer for status updates */}
       <div className="sr-only" aria-live="polite">
-        {copiedInvite ? "Invite link copied to clipboard." : ""}
+        {copiedInvite ? "Assemble link copied to clipboard." : ""}
         {copiedHostLink ? "Private host recovery link copied." : ""}
       </div>
 
@@ -669,12 +669,12 @@ export function OutingRoomShell({
                 {copiedInvite ? (
                   <>
                     <Check aria-hidden="true" className="h-4 w-4" />
-                    <span>Invite link copied</span>
+                    <span>Assemble link copied</span>
                   </>
                 ) : (
                   <>
                     <Copy aria-hidden="true" className="h-4 w-4" />
-                    <span>Copy invite link</span>
+                    <span>Copy Assemble link</span>
                   </>
                 )}
               </button>
@@ -685,7 +685,7 @@ export function OutingRoomShell({
             {outing.title}
           </h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            Started by{" "}
+            Assembled by{" "}
             <span className="font-medium text-ink">
               {host?.display_name ?? "Host"}
             </span>
